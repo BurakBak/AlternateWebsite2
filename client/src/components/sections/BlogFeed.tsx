@@ -17,7 +17,8 @@ const fetchBlogPosts = async () => {
     return data.items.slice(0, 4).map((item: any) => ({
       title: item.title,
       date: new Date(item.pubDate).toLocaleDateString(),
-      description: item.description,
+      description:
+        new DOMParser().parseFromString(item.description, "text/html").body.textContent ?? "",
       link: item.link,
     }));
   } catch (error) {
@@ -92,9 +93,7 @@ const BlogFeed = () => {
                     <CardDescription>{post.date}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground line-clamp-2"
-                      dangerouslySetInnerHTML={{ __html: post.description }}
-                    />
+                    <p className="text-muted-foreground line-clamp-2">{post.description}</p>
                     <Button variant="link" className="mt-2 p-0" asChild>
                       <a 
                         href={post.link}

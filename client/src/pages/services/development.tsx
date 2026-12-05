@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -8,12 +7,12 @@ export default function PeopleDevelopment() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-16 max-w-3xl">
-        <Link href="/#services">
+        <a href="/#services">
           <Button variant="ghost" className="mb-8">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Services
           </Button>
-        </Link>
+        </a>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
